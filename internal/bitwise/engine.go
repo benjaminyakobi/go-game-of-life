@@ -7,6 +7,7 @@ type grid struct {
 
 type Engine interface {
 	createIndex(x, y int) (int, uint64)
+	revertIndex(wordIndex int, bit uint64) (int, int)
 }
 
 func newEngine(w, h int) (Engine, error) {
@@ -25,4 +26,13 @@ func (g *grid) createIndex(x, y int) (int, uint64) {
 	bit := uint64(index % 64)
 
 	return word, bit
+}
+
+func (g *grid) revertIndex(wordIndex int, bit uint64) (int, int) {
+	index := wordIndex*64 + int(bit)
+
+	y := index / g.width
+	x := index % g.width
+
+	return x, y
 }
