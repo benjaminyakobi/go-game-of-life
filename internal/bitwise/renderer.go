@@ -1,6 +1,8 @@
 package bitwise
 
 import (
+	"time"
+
 	"github.com/gdamore/tcell/v3"
 	"github.com/gdamore/tcell/v3/color"
 )
@@ -88,4 +90,28 @@ func (r *renderer) drawLiving(data []uint64) {
 			}
 		}
 	}
+}
+
+func (r *renderer) eventDispatcher(ls *loopState, ev tcell.Event) bool {
+	switch ev := ev.(type) {
+	case *tcell.EventKey:
+		if ev.Key() == tcell.KeyEscape {
+			return true
+		}
+	case *tcell.EventMouse:
+		if ev.Buttons() == tcell.ButtonPrimary {
+			now := time.Now()
+			x, y := ev.Position()
+
+			// NOTE: 2d index -> 1d index -> draw cell
+			r.engine.setOne(x, y)
+			r.drawLive(x, y)
+
+			r.screen.Show()
+			ls.lastClickTime = now
+			ls.lastX = x
+			ls.lastY = y
+		}
+	}
+	return false
 }
