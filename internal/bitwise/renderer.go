@@ -103,10 +103,17 @@ func (r *renderer) eventDispatcher(ls *loopState, ev tcell.Event) bool {
 			now := time.Now()
 			x, y := ev.Position()
 
-			// NOTE: 2d index -> 1d index -> draw cell
-			r.engine.setOne(x, y)
-			r.drawLive(x, y)
-
+			if now.Sub(ls.lastClickTime) <= ls.dblClickDelay &&
+				(x == ls.lastX && y == ls.lastY) {
+				// NOTE: 2d index -> 1d index -> remove cell
+				r.engine.setZero(x, y)
+				r.drawDead(x, y)
+			} else {
+				// NOTE: 2d index -> 1d index -> draw cell
+				r.engine.setOne(x, y)
+				r.drawLive(x, y)
+			}
+			// r.drawLiving(r.engine.data())
 			r.screen.Show()
 			ls.lastClickTime = now
 			ls.lastX = x
