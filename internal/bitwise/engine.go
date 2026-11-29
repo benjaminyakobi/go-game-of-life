@@ -9,6 +9,7 @@ type Engine interface {
 	createIndex(x, y int) (int, uint64)
 	revertIndex(wordIndex int, bit uint64) (int, int)
 	setOne(x, y int)
+	setZero(x, y int)
 }
 
 func newEngine(w, h int) (Engine, error) {
@@ -42,4 +43,10 @@ func (g *grid) setOne(x, y int) {
 	word, bit := g.createIndex(x, y)
 	mask := uint64(1) << bit // shift left
 	g.grid[word] |= mask     //  OR
+}
+
+func (g *grid) setZero(x, y int) {
+	word, bit := g.createIndex(x, y)
+	mask := uint64(1) << bit // shift left
+	g.grid[word] &^= mask    //  AND NOT (bit-clear)
 }
