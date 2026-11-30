@@ -122,3 +122,14 @@ func (r *renderer) eventDispatcher(ls *loopState, ev tcell.Event) bool {
 	}
 	return false
 }
+
+func (r *renderer) runGameLoop(ls *loopState) {
+	for {
+		select {
+		case ev := <-r.screen.EventQ():
+			if r.eventDispatcher(ls, ev) {
+				return
+			}
+		}
+	}
+}
