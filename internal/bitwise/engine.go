@@ -1,8 +1,9 @@
 package bitwise
 
 type grid struct {
-	width int
-	grid  []uint64
+	width  int
+	height int
+	grid   []uint64
 }
 
 type Engine interface {
@@ -16,8 +17,9 @@ type Engine interface {
 func newEngine(w, h int) (Engine, error) {
 	size := w * h
 	return &grid{
-		width: w,
-		grid:  make([]uint64, (size+63)/64),
+		width:  w,
+		height: h,
+		grid:   make([]uint64, (size+63)/64),
 	}, nil
 }
 
@@ -54,4 +56,9 @@ func (g *grid) setZero(x, y int) {
 
 func (g *grid) data() []uint64 {
 	return g.grid
+}
+
+func (g *grid) newGrid() []uint64 {
+	size := g.width * g.height
+	return make([]uint64, (size+63)/64)
 }
