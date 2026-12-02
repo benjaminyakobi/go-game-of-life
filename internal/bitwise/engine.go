@@ -12,6 +12,7 @@ type Engine interface {
 	setOne(x, y int)
 	setZero(x, y int)
 	data() []uint64
+	nextGen() []uint64
 }
 
 func newEngine(w, h int) (Engine, error) {
@@ -61,4 +62,11 @@ func (g *grid) data() []uint64 {
 func (g *grid) newGrid() []uint64 {
 	size := g.width * g.height
 	return make([]uint64, (size+63)/64)
+}
+
+func (g *grid) isAlive(x, y int) bool {
+	word, bit := g.createIndex(x, y)
+	mask := uint64(1) << bit
+
+	return g.grid[word]&mask != 0
 }
