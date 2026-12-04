@@ -70,3 +70,9 @@ func (g *grid) isAlive(x, y int) bool {
 
 	return g.grid[word]&mask != 0
 }
+
+func (g *grid) nextGen() []uint64 {
+	next := g.newGrid()
+	// TODO: implement logic
+	return next
+}
