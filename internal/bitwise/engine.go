@@ -83,6 +83,13 @@ func (g *grid) edgeMasks() [3][]uint64 {
 	return masks
 }
 
+func (g *grid) addNeighbors(
+	ones, two, fours, eights *uint64,
+	value uint64,
+) {
+	// TODO: helper func for nextGen - implement logic
+}
+
 func (g *grid) nextGen() []uint64 {
 	next := g.newGrid()
 	// TODO: implement logic
