@@ -1,5 +1,14 @@
 package bitwise
 
+// TODO: load predefined patterns into the engine
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"os"
+)
+
 type cell struct {
 	PosX int `json:"x"`
 	PosY int `json:"y"`
@@ -7,4 +16,23 @@ type cell struct {
 
 type config struct {
 	Patterns map[string][]cell `json:"patterns"`
+}
+
+func loadConfig() config {
+	file, err := os.Open("./config.json")
+	if err != nil {
+		log.Fatalf("failed to open file: %v", err)
+	}
+	defer file.Close()
+
+	decoder := json.NewDecoder(file)
+	var conf config
+	if err := decoder.Decode(&conf); err != nil {
+		if err == io.EOF {
+			fmt.Println("finished decoding config file")
+		} else {
+			log.Fatalf("failed to open file: %v", err)
+		}
+	}
+	return conf
 }
