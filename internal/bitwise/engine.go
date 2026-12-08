@@ -71,6 +71,12 @@ func (g *grid) isAlive(x, y int) bool {
 	return g.grid[word]&mask != 0
 }
 
+func (g *grid) shiftBits(src []uint64, shift int) []uint64 {
+	dst := make([]uint64, len(src))
+	// TODO: helper func for nextGen - implement logic
+	return dst
+}
+
 func (g *grid) nextGen() []uint64 {
 	next := g.newGrid()
 	// TODO: implement logic
