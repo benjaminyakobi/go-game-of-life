@@ -73,7 +73,31 @@ func (g *grid) isAlive(x, y int) bool {
 
 func (g *grid) edgeMasks() [3][]uint64 {
 	var masks [3][]uint64
-	// TODO: helper func for nextGen - implement logic
+	for i := range masks {
+		masks[i] = make([]uint64, len(g.grid))
+	}
+
+	size := g.width * g.height
+	for i := range size {
+		x := i % g.width
+		word := i / 64
+		bit := uint64(i % 64)
+		mask := uint64(1) << bit
+
+		// left column should be 0s to prevent vertical wrapping
+		if x != 0 {
+			masks[0][word] |= mask
+		}
+
+		// dx = 0
+		masks[1][word] |= mask
+
+		// right column should be 0s to prevent vertical wrapping
+		if x != g.width-1 {
+			masks[2][word] |= mask
+		}
+	}
+
 	return masks
 }
 
