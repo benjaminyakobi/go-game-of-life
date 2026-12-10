@@ -103,12 +103,17 @@ func (g *grid) edgeMasks() [3][]uint64 {
 
 func (g *grid) shiftBits(src []uint64, shift int) []uint64 {
 	dst := make([]uint64, len(src))
-	// TODO: helper func for nextGen - implement logic
+
+	if shift == 0 {
+		copy(src, dst)
+		return dst
+	}
+
 	return dst
 }
 
 func (g *grid) addNeighbors(
-	ones, two, fours, eights *uint64,
+	ones, twos, fours, eights *uint64,
 	value uint64,
 ) {
 	// TODO: helper func for nextGen - implement logic
