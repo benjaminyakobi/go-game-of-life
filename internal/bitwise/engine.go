@@ -109,6 +109,24 @@ func (g *grid) shiftBits(src []uint64, shift int) []uint64 {
 		return dst
 	}
 
+	// moving to higher index == shifting right
+	if shift > 0 {
+		wordShift := shift / 64
+		bitShift := uint(shift % 64)
+
+		for i, word := range src {
+			j := i + wordShift
+			if j >= len(dst) {
+				break
+			}
+			dst[j] |= word << bitShift
+			// move carry to next word
+			if bitShift != 0 && j+1 < len(dst) {
+				dst[j+1] |= word >> (64 - bitShift)
+			}
+		}
+	}
+
 	return dst
 }
 
