@@ -153,7 +153,16 @@ func (g *grid) addNeighbors(
 	ones, twos, fours, eights *uint64,
 	value uint64,
 ) {
-	// TODO: helper func for nextGen - implement logic
+	carry1 := *ones & value
+	*ones ^= value
+
+	carry2 := *twos & carry1
+	*twos ^= carry1
+
+	carry3 := *fours & carry2
+	*fours ^= carry2
+
+	*eights ^= carry3
 }
 
 func (g *grid) nextGen() []uint64 {
