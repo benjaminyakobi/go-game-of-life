@@ -10,11 +10,18 @@ type loopState struct {
 	dblClickDelay time.Duration
 	lastX         int
 	lastY         int
+
+	running  bool
+	interval time.Duration
+	ticker   *time.Ticker
 }
 
 func newLoopState() (*loopState, error) {
+	interval := 100 * time.Millisecond
 	return &loopState{
 		dblClickDelay: 500 * time.Millisecond,
+		interval:      interval,
+		ticker:        time.NewTicker(interval),
 	}, nil
 }
 
