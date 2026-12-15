@@ -166,7 +166,7 @@ func (g *grid) addNeighbors(
 }
 
 func (g *grid) nextGen() []uint64 {
-	next := g.newGrid()
+	next := make([]uint64, len(g.grid))
 
 	ones := make([]uint64, len(g.grid))
 	twos := make([]uint64, len(g.grid))
@@ -206,11 +206,14 @@ func (g *grid) nextGen() []uint64 {
 		}
 	}
 
+	// applying conway's game of life rules
 	for i, alive := range g.grid {
-		eq2 := ^ones[i] & twos[i] & ^fours[i] & eights[i]
-		eq3 := ones[i] & twos[i] & ^fours[i] & eights[i]
+		eq2 := ^ones[i] & twos[i] & ^fours[i] & ^eights[i]
+		eq3 := ones[i] & twos[i] & ^fours[i] & ^eights[i]
 		next[i] = eq3 | (alive & eq2)
 	}
+
+	g.grid = next
 
 	return next
 }
