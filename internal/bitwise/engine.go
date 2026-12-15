@@ -167,6 +167,50 @@ func (g *grid) addNeighbors(
 
 func (g *grid) nextGen() []uint64 {
 	next := g.newGrid()
-	// TODO: implement logic
+
+	ones := make([]uint64, len(g.grid))
+	twos := make([]uint64, len(g.grid))
+	fours := make([]uint64, len(g.grid))
+	eights := make([]uint64, len(g.grid))
+
+	edges := g.edgeMasks()
+
+	// calc all eight neighbors
+	for dy := -1; dy <= 1; dy++ {
+		for dx := -1; dx <= 1; dx++ {
+			if dx == 0 && dy == 0 {
+				continue
+			}
+
+			// align neighbor bits with their target cells
+			indexOffset := dy*g.width + dx
+			shifted := g.shiftBits(g.grid, indexOffset)
+
+			// edges[0] // left column 0s -> dx=-1
+			// edges[1] // vertical -> dx=0
+			// edges[2] // right column 0s -> dx=1
+			edge := edges[dx+1]
+
+			for i, value := range shifted {
+				// prevent horizontal row wrapping
+				value &= edge[i]
+
+				g.addNeighbors(
+					&ones[i],
+					&twos[i],
+					&fours[i],
+					&eights[i],
+					value,
+				)
+			}
+		}
+	}
+
+	for i, alive := range g.grid {
+		eq2 := ^ones[i] & twos[i] & ^fours[i] & eights[i]
+		eq3 := ones[i] & twos[i] & ^fours[i] & eights[i]
+		next[i] = eq3 | (alive & eq2)
+	}
+
 	return next
 }
