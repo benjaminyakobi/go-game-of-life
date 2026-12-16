@@ -133,3 +133,14 @@ func (r *renderer) runGameLoop(ls *loopState) {
 		}
 	}
 }
+
+func (r *renderer) handleTick(ls *loopState) {
+	if !ls.running {
+		return
+	}
+
+	next := r.engine.nextGen()
+	r.drawLiving(next)
+	// TODO: stop when there are no living cells
+	r.screen.Show()
+}
