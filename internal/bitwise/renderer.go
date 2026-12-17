@@ -126,6 +126,9 @@ func (r *renderer) eventDispatcher(ls *loopState, ev tcell.Event) bool {
 func (r *renderer) runGameLoop(ls *loopState) {
 	for {
 		select {
+		case <-ls.ticker.C:
+			r.handleTick(ls)
+
 		case ev := <-r.screen.EventQ():
 			if r.eventDispatcher(ls, ev) {
 				return
