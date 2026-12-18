@@ -18,6 +18,15 @@ type config struct {
 	Patterns map[string][]cell `json:"patterns"`
 }
 
+type bitIndexedPatterns struct {
+	keys []string
+	sets map[string][]uint64
+}
+
+func (bip *bitIndexedPatterns) Len() int {
+	return len(bip.keys)
+}
+
 func loadConfig() config {
 	file, err := os.Open("./config.json")
 	if err != nil {
