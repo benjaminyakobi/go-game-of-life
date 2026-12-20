@@ -27,6 +27,12 @@ func (bip *bitIndexedPatterns) Len() int {
 	return len(bip.keys)
 }
 
+func (bip *bitIndexedPatterns) Get(i int) (string, []uint64) {
+	cyclicIdx := i % len(bip.keys)
+	patternName := bip.keys[cyclicIdx]
+	return patternName, bip.sets[patternName]
+}
+
 func loadConfig() config {
 	file, err := os.Open("./config.json")
 	if err != nil {
