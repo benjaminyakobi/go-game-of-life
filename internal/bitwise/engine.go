@@ -27,7 +27,6 @@ func newEngine(w, h int) (Engine, error) {
 func (g *grid) createIndex(x, y int) (int, uint64) {
 	index := y*g.width + x
 
-	// word := index / g.width
 	word := index / 64
 	bit := uint64(index % 64)
 
