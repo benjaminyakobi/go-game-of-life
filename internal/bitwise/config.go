@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"sort"
 )
 
 type cell struct {
@@ -32,6 +33,10 @@ func (bip *bitIndexedPatterns) Get(i int) (string, []uint64) {
 	patternName := bip.keys[cyclicIdx]
 	return patternName, bip.sets[patternName]
 }
+
+// func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
+// TODO: implement
+// }
 
 func loadConfig() config {
 	file, err := os.Open("./config.json")
