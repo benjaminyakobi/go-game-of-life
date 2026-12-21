@@ -34,9 +34,29 @@ func (bip *bitIndexedPatterns) Get(i int) (string, []uint64) {
 	return patternName, bip.sets[patternName]
 }
 
-// func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
-// TODO: implement
-// }
+func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
+	sets := make(map[string][]uint64, len(c.Patterns))
+	size := width * height
+	for name, cells := range c.Patterns {
+		set := make([]uint64, (size+63)/64)
+		for _, c := range cells {
+			index := c.PosY*width + c.PosX
+			word := index / 64
+			bit := uint64(index % 64)
+			mask := uint64(1) << bit // shift left
+			set[word] |= mask        //  OR
+		}
+		sets[name] = set
+	}
+
+	keys := make([]string, len(sets))
+	for k := range sets {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	return &bitIndexedPatterns{keys: keys, sets: sets}
+}
 
 func loadConfig() config {
 	file, err := os.Open("./config.json")
