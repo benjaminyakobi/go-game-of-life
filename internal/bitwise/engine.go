@@ -1,9 +1,10 @@
 package bitwise
 
 type grid struct {
-	width  int
-	height int
-	grid   []uint64
+	width              int
+	height             int
+	grid               []uint64
+	predefinedPatterns *bitIndexedPatterns
 }
 
 type Engine interface {
@@ -15,12 +16,13 @@ type Engine interface {
 	nextGen() []uint64
 }
 
-func newEngine(w, h int) (Engine, error) {
+func newEngine(cfg config, w, h int) (Engine, error) {
 	size := w * h
 	return &grid{
-		width:  w,
-		height: h,
-		grid:   make([]uint64, (size+63)/64),
+		width:              w,
+		height:             h,
+		grid:               make([]uint64, (size+63)/64),
+		predefinedPatterns: cfg.loadPatterns(w, h),
 	}, nil
 }
 
