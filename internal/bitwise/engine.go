@@ -74,11 +74,11 @@ func (g *grid) isAlive(x, y int) bool {
 
 func (g *grid) edgeMasks() [3][]uint64 {
 	var masks [3][]uint64
+	size := g.width * g.height
 	for i := range masks {
-		masks[i] = make([]uint64, len(g.grid))
+		masks[i] = make([]uint64, (size+63)/64)
 	}
 
-	size := g.width * g.height
 	for i := range size {
 		x := i % g.width
 		word := i / 64
