@@ -1,5 +1,7 @@
 package bitwise
 
+import "slices"
+
 type grid struct {
 	width              int
 	height             int
@@ -61,7 +63,7 @@ func (g *grid) setPredefinedPattern(idx int) (string, []uint64) {
 	bip := g.predefinedPatterns
 	cyclicIndex := idx % len(bip.keys)
 	patternName := bip.keys[cyclicIndex]
-	g.grid = bip.sets[patternName]
+	g.grid = slices.Clone(bip.sets[patternName])
 	return patternName, g.grid
 }
 
