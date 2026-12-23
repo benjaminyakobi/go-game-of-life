@@ -12,6 +12,7 @@ type Engine interface {
 	revertIndex(wordIndex int, bit uint64) (int, int)
 	setOne(x, y int)
 	setZero(x, y int)
+	setPredefinedPattern(idx int) (string, []uint64)
 	data() []uint64
 	nextGen() []uint64
 }
@@ -54,6 +55,14 @@ func (g *grid) setZero(x, y int) {
 	word, bit := g.createIndex(x, y)
 	mask := uint64(1) << bit // shift left
 	g.grid[word] &^= mask    //  AND NOT (bit-clear)
+}
+
+func (g *grid) setPredefinedPattern(idx int) (string, []uint64) {
+	bip := g.predefinedPatterns
+	cyclicIndex := idx % len(bip.keys)
+	patternName := bip.keys[cyclicIndex]
+	g.grid = bip.sets[patternName]
+	return patternName, g.grid
 }
 
 func (g *grid) data() []uint64 {
