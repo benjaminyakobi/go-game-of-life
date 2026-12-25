@@ -14,6 +14,7 @@ type loopState struct {
 	running  bool
 	interval time.Duration
 	ticker   *time.Ticker
+	boxIndex int
 }
 
 func newLoopState() (*loopState, error) {
@@ -22,6 +23,7 @@ func newLoopState() (*loopState, error) {
 		dblClickDelay: 500 * time.Millisecond,
 		interval:      interval,
 		ticker:        time.NewTicker(interval),
+		boxIndex:      -1,
 	}, nil
 }
 
@@ -32,7 +34,8 @@ func Start() {
 	}
 
 	w, h := screen.Size()
-	engine, err := newEngine(w, h)
+	cfg := loadConfig()
+	engine, err := newEngine(cfg, w, h)
 
 	renderer, err := newRenderer(engine, screen)
 	if err != nil {
