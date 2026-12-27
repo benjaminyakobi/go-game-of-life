@@ -5,6 +5,7 @@ import "slices"
 type grid struct {
 	width              int
 	height             int
+	gen                int
 	grid               []uint64
 	predefinedPatterns *bitIndexedPatterns
 }
@@ -24,6 +25,7 @@ func newEngine(cfg config, w, h int) (Engine, error) {
 	return &grid{
 		width:              w,
 		height:             h,
+		gen:                0,
 		grid:               make([]uint64, (size+63)/64),
 		predefinedPatterns: cfg.loadPatterns(w, h),
 	}, nil
