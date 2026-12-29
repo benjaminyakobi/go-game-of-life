@@ -42,6 +42,9 @@ func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
 		for _, c := range cells {
 			index := c.PosY*width + c.PosX
 			word := index / 64
+			if word >= len(set) { // word out of bound
+				continue
+			}
 			bit := uint64(index % 64)
 			mask := uint64(1) << bit // shift left
 			set[word] |= mask        //  OR
@@ -49,7 +52,7 @@ func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
 		sets[name] = set
 	}
 
-	keys := make([]string, len(sets))
+	keys := make([]string, 0, len(sets))
 	for k := range sets {
 		keys = append(keys, k)
 	}
