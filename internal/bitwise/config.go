@@ -35,9 +35,28 @@ func (bip *bitIndexedPatterns) Get(i int) (string, []uint64) {
 	return patternName, bip.sets[patternName]
 }
 
-// TODO: implement
-// func (c *config) centerPattern(pattern []cell, x, y, w, h int) []cell {
-// }
+func (c *config) centerPattern(pattern []cell, x, y, w, h int) []cell {
+	if len(pattern) == 0 {
+		return pattern
+	}
+
+	patternWidth, patternHeight, minX, minY, _, _ :=
+		c.calcPatternDimesions(pattern)
+
+	offsetX := x + (w-patternWidth)/2
+	offsetY := y + (h-patternHeight)/2
+
+	var centeredPattern []cell
+
+	for _, p := range pattern {
+		centeredPattern = append(centeredPattern, cell{
+			PosX: offsetX + (p.PosX - minX),
+			PosY: offsetY + (p.PosY - minY),
+		})
+	}
+
+	return centeredPattern
+}
 
 func (c *config) calcPatternDimesions(p []cell) (
 	int, int, int, int, int, int) {
