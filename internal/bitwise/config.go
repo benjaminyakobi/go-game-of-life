@@ -39,9 +39,25 @@ func (bip *bitIndexedPatterns) Get(i int) (string, []uint64) {
 // func (c *config) centerPattern(pattern []cell, x, y, w, h int) []cell {
 // }
 
-// TODO: implement
-// func (c *config) calcPatternDimesions(p []cell) (
-// }
+func (c *config) calcPatternDimesions(p []cell) (
+	int, int, int, int, int, int) {
+	minX := math.MaxInt
+	minY := math.MaxInt
+	maxX := math.MinInt
+	maxY := math.MinInt
+
+	for _, cell := range p {
+		minX = min(minX, cell.PosX)
+		minY = min(minY, cell.PosY)
+		maxX = max(maxX, cell.PosX)
+		maxY = max(maxY, cell.PosY)
+	}
+
+	patternWidth := maxX - minX + 1
+	patternHeight := maxY - minY + 1
+
+	return patternWidth, patternHeight, minX, minY, maxX, maxY
+}
 
 func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
 	sets := make(map[string][]uint64, len(c.Patterns))
