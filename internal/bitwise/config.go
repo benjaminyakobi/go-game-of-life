@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"os"
 	"sort"
 )
@@ -33,6 +34,14 @@ func (bip *bitIndexedPatterns) Get(i int) (string, []uint64) {
 	patternName := bip.keys[cyclicIdx]
 	return patternName, bip.sets[patternName]
 }
+
+// TODO: implement
+// func (c *config) centerPattern(pattern []cell, x, y, w, h int) []cell {
+// }
+
+// TODO: implement
+// func (c *config) calcPatternDimesions(p []cell) (
+// }
 
 func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
 	sets := make(map[string][]uint64, len(c.Patterns))
