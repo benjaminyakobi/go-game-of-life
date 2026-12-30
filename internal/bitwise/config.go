@@ -82,8 +82,9 @@ func (c *config) loadPatterns(width, height int) *bitIndexedPatterns {
 	sets := make(map[string][]uint64, len(c.Patterns))
 	size := width * height
 	for name, cells := range c.Patterns {
+		centeredCells := c.centerPattern(cells, 0, 0, width, height)
 		set := make([]uint64, (size+63)/64)
-		for _, c := range cells {
+		for _, c := range centeredCells {
 			index := c.PosY*width + c.PosX
 			word := index / 64
 			if word >= len(set) { // word out of bound
